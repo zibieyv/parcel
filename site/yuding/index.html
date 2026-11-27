@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0f14">
+<title>鱼盯 · 闲鱼上线观察</title>
+<meta name="description" content="鱼盯：用无障碍读屏盯着指定闲鱼用户，近期活跃/上线时通过通知或微信提醒。Android APK 直接下载；可选电脑模拟器中继。">
+<meta property="og:title" content="鱼盯 · 闲鱼上线观察">
+<meta property="og:description" content="闲鱼目标用户上线观察：无障碍读屏，默认静默通知，可选电脑中继推微信。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.zibieyv.com/yuding/">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{
+  --bg:#0b0f14; --card:#141b23; --card2:#1b242e; --line:#27333f;
+  --text:#e9eef4; --muted:#93a1b0; --dim:#5f6f80;
+  --accent:#ffcf3f; --accent2:#ff8a3d; --green:#42d392;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text)}
+body{
+  font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+  background:
+    radial-gradient(900px 420px at 80% -10%, rgba(255,207,63,.10), transparent 60%),
+    radial-gradient(700px 360px at 0% 0%, rgba(255,138,61,.08), transparent 55%),
+    var(--bg);
+  padding-bottom:56px;
+}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:820px;margin:0 auto;padding:0 18px}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 0 0}
+.logo{display:flex;align-items:center;gap:9px;font-weight:700;letter-spacing:.4px;color:var(--text)}
+.logo .dot{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px rgba(255,207,63,.75)}
+nav a{color:var(--muted);font-size:13px;margin-left:16px}
+nav a:hover{color:var(--text)}
+.hero{display:flex;gap:20px;align-items:center;margin:26px 0 18px}
+.icon{width:104px;height:104px;border-radius:24px;flex:0 0 auto;
+  box-shadow:0 12px 34px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.12)}
+.hero h1{margin:0;font-size:30px;letter-spacing:.5px}
+.hero .sub{margin:4px 0 10px;color:var(--muted);font-size:14px}
+.badges{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:15px}
+.badge{font-size:11.5px;color:#cfd8e3;border:1px solid var(--line);background:rgba(255,255,255,.03);
+  border-radius:999px;padding:3px 10px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:#1c1102;font-weight:700;border-radius:13px;padding:13px 22px;font-size:16px;
+  box-shadow:0 8px 26px rgba(255,160,60,.22);text-decoration:none}
+.btn:hover{text-decoration:none;filter:brightness(1.03)}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line);box-shadow:none;font-weight:600;font-size:14px;padding:11px 16px}
+.meta{font-size:11.5px;color:var(--dim);margin-top:10px;word-break:break-all}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0}
+.card h2{margin:0 0 10px;font-size:17px;letter-spacing:.3px}
+.card p{margin:0;color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.grid .card{margin:0}
+.grid h3{margin:0 0 4px;font-size:14.5px}
+.grid p{font-size:13px;line-height:1.6}
+.shot{width:100%;border-radius:16px;border:1px solid var(--line);display:block;background:#0f151c}
+.steps{counter-reset:s;margin:0;padding:0;list-style:none}
+.steps li{display:flex;gap:11px;padding:10px 0;border-bottom:1px dashed rgba(39,51,63,.8);font-size:13.5px;color:var(--muted)}
+.steps li:last-child{border-bottom:0}
+.steps li::before{counter-increment:s;content:counter(s);flex:0 0 24px;height:24px;border-radius:8px;
+  background:rgba(255,207,63,.13);color:var(--accent);font-size:12px;font-weight:700;display:grid;place-items:center;margin-top:1px}
+.steps b{color:var(--text)}
+.note{border:1px solid rgba(255,207,63,.25);background:rgba(255,207,63,.06);border-radius:14px;
+  padding:13px 15px;font-size:13px;color:#e8d9a8}
+.note b{color:var(--accent)}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.kv div{background:#0f151c;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.kv label{display:block;color:var(--dim);font-size:11px;margin-bottom:2px}
+.kv b{font-size:13px;font-weight:600;word-break:break-all}
+footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);
+  color:var(--dim);font-size:12px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:var(--dim)}
+code{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:5px;padding:0 5px;font-size:12px}
+@media (max-width:560px){
+  .hero{flex-direction:column;align-items:flex-start;gap:14px}
+  .hero h1{font-size:26px}
+  .icon{width:88px;height:88px;border-radius:21px}
+  .kv{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <a class="logo" href="/"><span class="dot"></span>zibieyv</a>
+    <nav>
+      <a href="/">首页</a>
+      <a href="https://parcel.zibieyv.com">包裹</a>
+      <a href="https://github.com/zibieyv" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <img class="icon" src="icon-192.png" alt="鱼盯图标">
+    <div>
+      <h1>鱼盯</h1>
+      <div class="sub">闲鱼目标用户上线观察 · 无障碍读屏 · 默认静默通知，可选微信中继</div>
+      <div class="badges">
+        <span class="badge">Android 8.0+</span>
+        <span class="badge">128 KB</span>
+        <span class="badge">不 root</span>
+        <span class="badge">默认静默</span>
+        <span class="badge">本地运行</span>
+      </div>
+      <a class="btn" href="yuding-1.1.2.apk" download="鱼盯-1.1.2.apk">下载 APK · 1.1.2</a>
+      <a class="btn ghost" href="#install" style="margin-left:8px">怎么装</a>
+      <div class="meta">SHA-256：FFF74FE8064FEF291879F7164DEB8F3DC8D31871E12C5051FC584B1EAFA0DD63</div>
+    </div>
+  </section>
+
+  <div class="note">
+    <b>默认静默提醒：</b>对方上线只发一条通知，不响铃、不振动、不播报；想听声音再去设置里关掉「静默提醒」。
+  </div>
+
+  <div class="note">
+    <b>微信里打不开下载？</b> 点右上角「…」→ 在浏览器打开，再点下载。安卓会提示「未知来源/外部来源应用」，允许即可。
+  </div>
+
+  <div class="card">
+    <h2>它是干什么的</h2>
+    <p>闲鱼没有公开的“某人在线”接口。鱼盯用无障碍读屏，读你指定用户主页上的文字（昵称、<code>刚刚来过</code>、<code>2分钟前来过</code>、<code>当前在线</code> 等），先做两道复核（5 秒不刷新 + 10 秒刷新），两次都命中才提醒。不抓包、不改闲鱼、不 root。</p>
+    <div class="kv">
+      <div><label>自动轮询</label><b>按顺序打开目标主页，读屏 + 下拉刷新，默认 60 秒一轮</b></div>
+      <div><label>手动驻留</label><b>你自己停在对方页面，App 只负责盯</b></div>
+      <div><label>上线确认</label><b>5 秒 + 10 秒两次复核，避免页面加载抖动误报</b></div>
+      <div><label>消息去重</label><b>同一个在线周期只发一条，等离线后才会再提醒</b></div>
+      <div><label>小窗只读</label><b>不点屏幕；闲鱼露在屏幕上就能读，视频小窗盖着也行</b></div>
+      <div><label>默认静默</label><b>只发通知，不响铃/振动/播报；声音可在设置里开</b></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>电脑 + 微信中继（可选）</h2>
+    <p>手机 App 本体之外，这套项目还跑了一套自用的 PC 方案：Windows + MuMu 模拟器里运行鱼盯，读屏事件通过 adb logcat 交给 PC 中继，再由微信桥发到手机微信。适合电脑长期挂机、手机不方便一直亮屏的情况。</p>
+    <div class="kv">
+      <div><label>模拟器</label><b>MuMu Android 12 + 闲鱼 + 鱼盯，窗口可隐藏</b></div>
+      <div><label>PC 中继</label><b>监听 <code>YUDING_EVENT</code>，上线事件发微信「文件传输助手」</b></div>
+      <div><label>静默时段</label><b>按周表自动关/开模拟器，避免在没手机的时间段推送</b></div>
+      <div><label>看门狗</label><b>闲鱼卡启动页自动重启；中继每 10 分钟 keepalive</b></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>界面</h2>
+    <img class="shot" src="ui-390.png" alt="鱼盯界面示意">
+    <p style="margin-top:8px;font-size:11.5px;color:var(--dim)">界面示意；实际版本号与状态以当前 APK 为准。</p>
+  </div>
+
+  <div class="grid">
+    <div class="card"><h3>目标列表</h3><p>支持带 <code>userId</code> 的主页链接、纯数字闲鱼号、<code>m.tb.cn</code> 分享短链；短链可一键解析成主页链接。</p></div>
+    <div class="card"><h3>上线记录</h3><p>上线 / 下线都会记一条，最多 300 条，全在本机。</p></div>
+    <div class="card"><h3>黑屏挂机</h3><p>屏幕亮度降到 0 继续读屏和刷新，通知栏可恢复；最长 3 小时自动恢复。</p></div>
+    <div class="card"><h3>PC 中继</h3><p>可选：Windows 模拟器跑鱼盯，事件经 PC 中继发微信；手机不用一直亮屏。</p></div>
+  </div>
+
+  <div class="card" id="install">
+    <h2>安装 / 第一次用</h2>
+    <ol class="steps">
+      <li><div><b>装 APK</b><br>微信发到手机，或本页直接下载；允许未知来源。</div></li>
+      <li><div><b>允许受限设置</b><br>设置 → 应用 → 鱼盯 → 右上角 ⋮ → 允许受限设置（Android 13+ 必须，否则无障碍被拦）。</div></li>
+      <li><div><b>开无障碍</b><br>设置 → 无障碍 → 鱼盯 → 打开。</div></li>
+      <li><div><b>开悬浮窗（可选）</b><br>设置 → 应用 → 鱼盯 → 其他权限 → 显示在其他应用上层，观察时左上角会有状态条。</div></li>
+      <li><div><b>加目标</b><br>闲鱼里打开对方主页 → 分享 → 复制链接 → 鱼盯「目标」→ ＋ → 粘贴。短链点「解析短链」。昵称要和闲鱼上一致。</div></li>
+      <li><div><b>先手动驻留试一次</b><br>停在对方主页 → 开始观察 → 等「刚刚来过/在线」出现，确认响铃和播报正常，再切自动轮询。</div></li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>已知限制</h2>
+    <p>只认文字，不认绿色圆点；没有截图 OCR 兜底（长时间识屏费电，当前版本走读屏）。自动跳页依赖无障碍，ColorOS 重启/清后台后可能自动关闭，重新打开一次即可。手机端观察期间屏幕会保持常亮；锁屏后读不到。<br><br>
+    上线判定按闲鱼页面文字：`刚刚来过`、`刚刚活跃`、`2分钟内`、`当前在线`；`3分钟前`、`几小时前`、`昨天` 不算。仍可能因闲鱼改文案而失效，需要按实际页面调整。<br><br>
+    “手动 / 小窗只读”模式不点屏幕，但要求闲鱼窗口还露在屏幕上（视频小窗/分屏可以；游戏全屏时闲鱼不可见，就读不到）。<br><br>
+    只有点「解析短链」时会联网 GET 一次 <code>m.tb.cn</code>，不传本机数据；正常观察不联网。PC 中继是可选的，需要自己有一台常开的 Windows。</p>
+  </div>
+
+  <div class="card">
+    <h2>版本</h2>
+    <p><b>1.1.2</b>：2 分钟内的近期活跃算在线；`OFFLINE` 事件 + 微信中继去重，同一在线周期只发一条；`1.1.0` 只认当前在线，`1.0.9` 加 5 秒/10 秒两道复核，`1.0.8` 修同屏抖动，`1.0.7` 修重复昵称误报。<br>
+    包名 <code>com.zibieyv.yuding</code>，versionCode 13，minSdk 26 / target 34，v2 签名。</p>
+  </div>
+
+  <footer>
+    <span>© 2026 zibieyv · 鱼盯</span>
+    <span><a href="/">回首页</a> · <a href="https://parcel.zibieyv.com">包裹看板</a></span>
+  </footer>
+
+</div>
+</body>
+</html>
